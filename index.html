@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fresh flowers and beautiful bouquets from Rashi's Flower Shop." />
+  <title>Rashi's Flower Shop | Bloom with Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home"><span class="logo-flower">✿</span> Rashi's <em>Flower Shop</em></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="cart-link" href="#shop">♡ <span>Shop now</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">FRESH FLOWERS • HAPPY HEARTS</p>
+        <h1>Say it with<br><span>beautiful blooms.</span></h1>
+        <p class="hero-text">A little bouquet can make an ordinary day feel magical. Find the perfect flowers for every feeling.</p>
+        <a class="primary-btn" href="#shop">Explore collection <span>→</span></a>
+        <div class="hero-note"><span>✿</span> Handpicked with love, just for you</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-circle"></div>
+        <img src="images/blue-orchid-bouquet.jpg" alt="Beautiful blue orchid flower bouquet wrapped in white paper" />
+        <span class="floating-note">Flowers make<br>life sweeter ♡</span>
+      </div>
+    </section>
+
+    <section class="benefits" aria-label="Our promises">
+      <div><span>✿</span><p><strong>Fresh blooms</strong><small>Handpicked flowers</small></p></div>
+      <div><span>♡</span><p><strong>Made with love</strong><small>Beautifully arranged</small></p></div>
+      <div><span>✧</span><p><strong>Special moments</strong><small>For every celebration</small></p></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading"><p class="eyebrow">OUR LITTLE FLOWER CORNER</p><h2>Find your <span>favourite</span></h2><p>Lovely blooms to brighten someone's day.</p></div>
+      <div class="product-grid">
+        <article class="product-card">
+          <div class="product-image"><span class="tag">Bestseller</span><img src="images/gerbera.jpg" alt="White and soft pink gerbera flowers" /></div>
+          <div class="product-info"><div><h3>Blush Gerbera</h3><p>Soft, sweet & graceful</p></div><strong>₹399</strong></div>
+          <button class="add-btn" data-name="Blush Gerbera" data-price="399">Add to basket <span>+</span></button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><span class="tag blue-tag">Special</span><img src="images/blue-orchid-bouquet.jpg" alt="Blue orchid bouquet with white wrapping" /></div>
+          <div class="product-info"><div><h3>Blue Orchid Bliss</h3><p>A bouquet to remember</p></div><strong>₹899</strong></div>
+          <button class="add-btn" data-name="Blue Orchid Bliss" data-price="899">Add to basket <span>+</span></button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><span class="tag">Sunshine pick</span><img src="images/sunflower.jpg" alt="Bright yellow sunflower" /></div>
+          <div class="product-info"><div><h3>Golden Sunflower</h3><p>A little ray of sunshine</p></div><strong>₹299</strong></div>
+          <button class="add-btn" data-name="Golden Sunflower" data-price="299">Add to basket <span>+</span></button>
+        </article>
+        <article class="product-card">
+          <div class="product-image"><span class="tag dark-tag">Elegant</span><img src="images/black-roses.jpg" alt="Two dramatic black roses with water droplets" /></div>
+          <div class="product-info"><div><h3>Midnight Roses</h3><p>Bold, rare & romantic</p></div><strong>₹699</strong></div>
+          <button class="add-btn" data-name="Midnight Roses" data-price="699">Add to basket <span>+</span></button>
+        </article>
+      </div>
+      <p class="cart-message" id="cart-message" aria-live="polite">Your basket is waiting for something beautiful ♡</p>
+    </section>
+
+    <section class="quote-banner" id="about"><span>“</span><p>Where words fall short,<br><strong>flowers speak.</strong></p><small>— Rashi's Flower Shop</small></section>
+
+    <section class="contact" id="contact"><div><p class="eyebrow">LET'S MAKE SOMEONE SMILE</p><h2>Have a special day<br>coming up?</h2><p>Get in touch for a beautiful bouquet made with love.</p></div><a class="primary-btn" href="mailto:hello@rashisflowers.example?subject=Flower%20Enquiry">Contact us <span>→</span></a></section>
+  </main>
+
+  <footer><a class="logo" href="#home"><span class="logo-flower">✿</span> Rashi's <em>Flower Shop</em></a><p>Made with ♡ and a little bit of sunshine.</p><small>© 2026 Rashi's Flower Shop</small></footer>
+  <script>
+    const buttons = document.querySelectorAll('.add-btn');
+    const message = document.getElementById('cart-message');
+    let basket = [];
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+        basket.push({ name, price });
+        const total = basket.reduce((sum, item) => sum + item.price, 0);
+        message.textContent = `${name} added to your basket ♡  |  ${basket.length} item(s) • Total: ₹${total}`;
+        button.innerHTML = 'Added ✓';
+        button.classList.add('added');
+      });
+    });
+  </script>
+</body>
+</html>
